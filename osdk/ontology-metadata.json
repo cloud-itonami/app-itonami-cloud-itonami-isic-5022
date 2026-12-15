@@ -1,0 +1,2263 @@
+{
+  "actionTypes": {
+    "book-dock-slot": {
+      "apiName": "book-dock-slot",
+      "description": "Reserves a dock or lock slot for a scheduled voyage at a specified terminal, checking queue position and confirming availability.",
+      "displayName": "Book Dock Slot",
+      "operations": [
+        {
+          "objectTypeApiName": "DockSchedule",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "dockStationId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DockStationId",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "queuePosition": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "QueuePosition",
+          "required": false,
+          "typeClasses": []
+        },
+        "scheduleId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ScheduleId",
+          "required": true,
+          "typeClasses": []
+        },
+        "slotConfirmed": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "SlotConfirmed",
+          "required": false,
+          "typeClasses": []
+        },
+        "slotEndTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SlotEndTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "slotStartTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SlotStartTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "voyageId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "VoyageId",
+          "required": false,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.book-dock-slot",
+      "status": "ACTIVE"
+    },
+    "complete-vessel-maintenance": {
+      "apiName": "complete-vessel-maintenance",
+      "description": "Marks a maintenance work order as completed, recording the completion timestamp and actual cost against the estimate.",
+      "displayName": "Complete Vessel Maintenance",
+      "operations": [
+        {
+          "objectTypeApiName": "VesselMaintenanceRecord",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "completionTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CompletionTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "contractorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ContractorId",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "estimatedCostEur": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "EstimatedCostEur",
+          "required": false,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "maintenanceId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "MaintenanceId",
+          "required": true,
+          "typeClasses": []
+        },
+        "maintenanceType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "MaintenanceType",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "vesselId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "VesselId",
+          "required": true,
+          "typeClasses": []
+        },
+        "voyageId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "VoyageId",
+          "required": false,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.complete-vessel-maintenance",
+      "status": "ACTIVE"
+    },
+    "file-cargo-manifest": {
+      "apiName": "file-cargo-manifest",
+      "description": "Creates or updates a cargo manifest record associated with a barge voyage, validating commodity codes and hazardous-material declarations.",
+      "displayName": "File Cargo Manifest",
+      "operations": [
+        {
+          "objectTypeApiName": "CargoManifest",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "commodityCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CommodityCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "handlingInstructions": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "HandlingInstructions",
+          "required": false,
+          "typeClasses": []
+        },
+        "hazardousMaterialFlag": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "HazardousMaterialFlag",
+          "required": true,
+          "typeClasses": []
+        },
+        "manifestId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ManifestId",
+          "required": true,
+          "typeClasses": []
+        },
+        "manifestTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ManifestTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "totalWeightTonnes": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "TotalWeightTonnes",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "voyageId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "VoyageId",
+          "required": false,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.file-cargo-manifest",
+      "status": "ACTIVE"
+    },
+    "raise-river-worthiness-flag": {
+      "apiName": "raise-river-worthiness-flag",
+      "description": "Flags a safety or cargo-safety concern against a voyage or waterway segment, assigning severity and initiating review workflow.",
+      "displayName": "Raise River Worthiness Flag",
+      "operations": [
+        {
+          "objectTypeApiName": "RiverWorthinessFlag",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "flagId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FlagId",
+          "required": true,
+          "typeClasses": []
+        },
+        "flagReason": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FlagReason",
+          "required": true,
+          "typeClasses": []
+        },
+        "flagTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "FlagTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "reporterId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReporterId",
+          "required": false,
+          "typeClasses": []
+        },
+        "resolved": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "Resolved",
+          "required": false,
+          "typeClasses": []
+        },
+        "severityLevel": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "SeverityLevel",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "voyageId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "VoyageId",
+          "required": false,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.raise-river-worthiness-flag",
+      "status": "ACTIVE"
+    },
+    "update-waterway-navigation-status": {
+      "apiName": "update-waterway-navigation-status",
+      "description": "Changes the navigability status of a waterway segment to open, restricted, or closed based on hydrological or operational conditions.",
+      "displayName": "Update Waterway Navigation Status",
+      "operations": [
+        {
+          "objectTypeApiName": "WaterwaySegment",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "lengthKm": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "LengthKm",
+          "required": true,
+          "typeClasses": []
+        },
+        "lockCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "LockCount",
+          "required": false,
+          "typeClasses": []
+        },
+        "maxDraftMeters": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "MaxDraftMeters",
+          "required": true,
+          "typeClasses": []
+        },
+        "navigationStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "NavigationStatus",
+          "required": false,
+          "typeClasses": []
+        },
+        "segmentId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SegmentId",
+          "required": true,
+          "typeClasses": []
+        },
+        "segmentName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SegmentName",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "voyageId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "VoyageId",
+          "required": false,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.update-waterway-navigation-status",
+      "status": "ACTIVE"
+    }
+  },
+  "actionTypesFullMetadata": {},
+  "interfaceTypes": {
+    "DomainGovernedArtifact": {
+      "allExtendsInterfaces": [],
+      "allLinks": {},
+      "allProperties": {
+        "egressPermitted": {
+          "apiName": "egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+          "displayName": "Egress Permitted",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "typeClasses": []
+        },
+        "executionMode": {
+          "apiName": "executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Palantir OSDK governed execution mode.",
+          "displayName": "Execution Mode",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "apiName": "governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Fail-closed OSDK governance state.",
+          "displayName": "Governance Status",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "apiName": "validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+          "displayName": "Validation Digest",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "allPropertiesV2": {},
+      "apiName": "DomainGovernedArtifact",
+      "description": "Common governed interface for cloud-itonami/app-itonami-cloud-itonami-isic-5022 under ADR-2608130100 and ADR-0093.",
+      "displayName": "DomainGovernedArtifact",
+      "extendsInterfaces": [],
+      "implementedByObjectTypes": [],
+      "links": {},
+      "properties": {
+        "egressPermitted": {
+          "apiName": "egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+          "displayName": "Egress Permitted",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "typeClasses": []
+        },
+        "executionMode": {
+          "apiName": "executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Palantir OSDK governed execution mode.",
+          "displayName": "Execution Mode",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "apiName": "governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Fail-closed OSDK governance state.",
+          "displayName": "Governance Status",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "apiName": "validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+          "displayName": "Validation Digest",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "propertiesV2": {},
+      "rid": "ri.interface.DomainGovernedArtifact"
+    }
+  },
+  "objectTypes": {
+    "BargeVoyage": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "manifests",
+          "cardinality": "MANY",
+          "displayName": "manifests",
+          "linkTypeRid": "ri.BargeVoyage.voyage-carries-manifest.CargoManifest",
+          "objectTypeApiName": "CargoManifest",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "dockSchedules",
+          "cardinality": "MANY",
+          "displayName": "dockSchedules",
+          "linkTypeRid": "ri.BargeVoyage.voyage-uses-dock-slot.DockSchedule",
+          "objectTypeApiName": "DockSchedule",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "maintenanceRecords",
+          "cardinality": "MANY",
+          "displayName": "maintenanceRecords",
+          "linkTypeRid": "ri.BargeVoyage.vessel-has-maintenance.VesselMaintenanceRecord",
+          "objectTypeApiName": "VesselMaintenanceRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "safetyFlags",
+          "cardinality": "MANY",
+          "displayName": "safetyFlags",
+          "linkTypeRid": "ri.BargeVoyage.voyage-triggers-safety-flag.RiverWorthinessFlag",
+          "objectTypeApiName": "RiverWorthinessFlag",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "waterwaySegments",
+          "cardinality": "MANY",
+          "displayName": "waterwaySegments",
+          "linkTypeRid": "ri.BargeVoyage.voyage-traverses-segment.WaterwaySegment",
+          "objectTypeApiName": "WaterwaySegment",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "BargeVoyage",
+        "datasources": [],
+        "description": "A scheduled or completed inland-waterway freight voyage operated by a barge or towboat along a river or canal route.",
+        "displayName": "Barge Voyage",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "voyageId",
+        "properties": {
+          "arrivalTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ArrivalTimestamp",
+            "rid": "ri.BargeVoyage.arrivalTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "cargoWeightTonnes": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "CargoWeightTonnes",
+            "rid": "ri.BargeVoyage.cargoWeightTonnes",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.BargeVoyage.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "departureTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DepartureTimestamp",
+            "rid": "ri.BargeVoyage.departureTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "destinationWaterway": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DestinationWaterway",
+            "rid": "ri.BargeVoyage.destinationWaterway",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.BargeVoyage.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.BargeVoyage.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.BargeVoyage.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "originWaterway": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OriginWaterway",
+            "rid": "ri.BargeVoyage.originWaterway",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.BargeVoyage.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.BargeVoyage.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "voyageId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "VoyageId",
+            "rid": "ri.BargeVoyage.voyageId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "voyageStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "VoyageStatus",
+            "rid": "ri.BargeVoyage.voyageStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.BargeVoyage",
+        "status": "ACTIVE",
+        "titleProperty": "voyageId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "CargoManifest": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "voyages",
+          "cardinality": "ONE",
+          "displayName": "voyages",
+          "foreignKeyPropertyApiName": "voyageId",
+          "linkTypeRid": "ri.BargeVoyage.voyage-carries-manifest.CargoManifest",
+          "objectTypeApiName": "BargeVoyage",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "CargoManifest",
+        "datasources": [],
+        "description": "A detailed manifest of goods loaded onto a barge voyage, including commodity classification and handling requirements.",
+        "displayName": "Cargo Manifest",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "manifestId",
+        "properties": {
+          "commodityCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CommodityCode",
+            "rid": "ri.CargoManifest.commodityCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.CargoManifest.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.CargoManifest.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.CargoManifest.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.CargoManifest.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "handlingInstructions": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "HandlingInstructions",
+            "rid": "ri.CargoManifest.handlingInstructions",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "hazardousMaterialFlag": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "HazardousMaterialFlag",
+            "rid": "ri.CargoManifest.hazardousMaterialFlag",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "manifestId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ManifestId",
+            "rid": "ri.CargoManifest.manifestId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "manifestTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ManifestTimestamp",
+            "rid": "ri.CargoManifest.manifestTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "totalWeightTonnes": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "TotalWeightTonnes",
+            "rid": "ri.CargoManifest.totalWeightTonnes",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.CargoManifest.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.CargoManifest.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "voyageId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "VoyageId",
+            "rid": "ri.CargoManifest.voyageId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.CargoManifest",
+        "status": "ACTIVE",
+        "titleProperty": "manifestId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "DockSchedule": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "voyages",
+          "cardinality": "ONE",
+          "displayName": "voyages",
+          "foreignKeyPropertyApiName": "voyageId",
+          "linkTypeRid": "ri.BargeVoyage.voyage-uses-dock-slot.DockSchedule",
+          "objectTypeApiName": "BargeVoyage",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "DockSchedule",
+        "datasources": [],
+        "description": "A scheduled dock or lock slot allocation for a barge or towboat at a waterway terminal or lock station.",
+        "displayName": "Dock Schedule",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "scheduleId",
+        "properties": {
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.DockSchedule.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "dockStationId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DockStationId",
+            "rid": "ri.DockSchedule.dockStationId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.DockSchedule.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.DockSchedule.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.DockSchedule.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "queuePosition": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "QueuePosition",
+            "rid": "ri.DockSchedule.queuePosition",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "scheduleId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ScheduleId",
+            "rid": "ri.DockSchedule.scheduleId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "slotConfirmed": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "SlotConfirmed",
+            "rid": "ri.DockSchedule.slotConfirmed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "slotEndTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "SlotEndTimestamp",
+            "rid": "ri.DockSchedule.slotEndTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "slotStartTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "SlotStartTimestamp",
+            "rid": "ri.DockSchedule.slotStartTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.DockSchedule.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.DockSchedule.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "voyageId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "VoyageId",
+            "rid": "ri.DockSchedule.voyageId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.DockSchedule",
+        "status": "ACTIVE",
+        "titleProperty": "scheduleId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "RiverWorthinessFlag": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "voyages",
+          "cardinality": "ONE",
+          "displayName": "voyages",
+          "foreignKeyPropertyApiName": "voyageId",
+          "linkTypeRid": "ri.BargeVoyage.voyage-triggers-safety-flag.RiverWorthinessFlag",
+          "objectTypeApiName": "BargeVoyage",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "RiverWorthinessFlag",
+        "datasources": [],
+        "description": "A safety or cargo-safety concern flag raised against a voyage, vessel, or waterway segment.",
+        "displayName": "River Worthiness Flag",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "flagId",
+        "properties": {
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.RiverWorthinessFlag.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.RiverWorthinessFlag.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.RiverWorthinessFlag.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "flagId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FlagId",
+            "rid": "ri.RiverWorthinessFlag.flagId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "flagReason": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FlagReason",
+            "rid": "ri.RiverWorthinessFlag.flagReason",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "flagTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "FlagTimestamp",
+            "rid": "ri.RiverWorthinessFlag.flagTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.RiverWorthinessFlag.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reporterId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReporterId",
+            "rid": "ri.RiverWorthinessFlag.reporterId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "resolved": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Resolved",
+            "rid": "ri.RiverWorthinessFlag.resolved",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "severityLevel": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "SeverityLevel",
+            "rid": "ri.RiverWorthinessFlag.severityLevel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.RiverWorthinessFlag.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.RiverWorthinessFlag.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "voyageId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "VoyageId",
+            "rid": "ri.RiverWorthinessFlag.voyageId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.RiverWorthinessFlag",
+        "status": "ACTIVE",
+        "titleProperty": "flagId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "VesselMaintenanceRecord": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "voyages",
+          "cardinality": "ONE",
+          "displayName": "voyages",
+          "foreignKeyPropertyApiName": "voyageId",
+          "linkTypeRid": "ri.BargeVoyage.vessel-has-maintenance.VesselMaintenanceRecord",
+          "objectTypeApiName": "BargeVoyage",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "VesselMaintenanceRecord",
+        "datasources": [],
+        "description": "A maintenance or repair work order for a barge, towboat, or canal cargo vessel, including contractor assignment.",
+        "displayName": "Vessel Maintenance Record",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "maintenanceId",
+        "properties": {
+          "completionTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CompletionTimestamp",
+            "rid": "ri.VesselMaintenanceRecord.completionTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "contractorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ContractorId",
+            "rid": "ri.VesselMaintenanceRecord.contractorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.VesselMaintenanceRecord.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.VesselMaintenanceRecord.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "estimatedCostEur": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "EstimatedCostEur",
+            "rid": "ri.VesselMaintenanceRecord.estimatedCostEur",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.VesselMaintenanceRecord.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.VesselMaintenanceRecord.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "maintenanceId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "MaintenanceId",
+            "rid": "ri.VesselMaintenanceRecord.maintenanceId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "maintenanceType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "MaintenanceType",
+            "rid": "ri.VesselMaintenanceRecord.maintenanceType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.VesselMaintenanceRecord.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.VesselMaintenanceRecord.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "vesselId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "VesselId",
+            "rid": "ri.VesselMaintenanceRecord.vesselId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "voyageId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "VoyageId",
+            "rid": "ri.VesselMaintenanceRecord.voyageId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.VesselMaintenanceRecord",
+        "status": "ACTIVE",
+        "titleProperty": "maintenanceId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "WaterwaySegment": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "voyages",
+          "cardinality": "ONE",
+          "displayName": "voyages",
+          "foreignKeyPropertyApiName": "voyageId",
+          "linkTypeRid": "ri.BargeVoyage.voyage-traverses-segment.WaterwaySegment",
+          "objectTypeApiName": "BargeVoyage",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "WaterwaySegment",
+        "datasources": [],
+        "description": "A defined stretch of river, canal, or lock system used for inland freight routing and scheduling.",
+        "displayName": "Waterway Segment",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "segmentId",
+        "properties": {
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.WaterwaySegment.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.WaterwaySegment.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.WaterwaySegment.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.WaterwaySegment.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lengthKm": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "LengthKm",
+            "rid": "ri.WaterwaySegment.lengthKm",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lockCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "LockCount",
+            "rid": "ri.WaterwaySegment.lockCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "maxDraftMeters": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "MaxDraftMeters",
+            "rid": "ri.WaterwaySegment.maxDraftMeters",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "navigationStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "NavigationStatus",
+            "rid": "ri.WaterwaySegment.navigationStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "segmentId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SegmentId",
+            "rid": "ri.WaterwaySegment.segmentId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "segmentName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SegmentName",
+            "rid": "ri.WaterwaySegment.segmentName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.WaterwaySegment.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.WaterwaySegment.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "voyageId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "VoyageId",
+            "rid": "ri.WaterwaySegment.voyageId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.WaterwaySegment",
+        "status": "ACTIVE",
+        "titleProperty": "segmentId"
+      },
+      "sharedPropertyTypeMapping": {}
+    }
+  },
+  "ontology": {
+    "apiName": "cloudItonamiAppItonamiCloudItonamiIsic5022",
+    "description": "Ontology for ISIC Rev.5 5022 inland freight water transport covering barge voyages, cargo manifests, dock scheduling, vessel maintenance, and river-worthiness safety governance.",
+    "displayName": "Inland Waterway Freight Ontology",
+    "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-502-v1"
+  },
+  "queryTypes": {},
+  "sharedPropertyTypes": {
+    "egressPermitted": {
+      "apiName": "egressPermitted",
+      "dataType": {
+        "type": "boolean"
+      },
+      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+      "displayName": "Egress Permitted",
+      "rid": "ri.spt.egressPermitted",
+      "typeClasses": []
+    },
+    "executionMode": {
+      "apiName": "executionMode",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "Palantir OSDK governed execution mode.",
+      "displayName": "Execution Mode",
+      "rid": "ri.spt.executionMode",
+      "typeClasses": []
+    },
+    "governanceStatus": {
+      "apiName": "governanceStatus",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "Fail-closed OSDK governance state.",
+      "displayName": "Governance Status",
+      "rid": "ri.spt.governanceStatus",
+      "typeClasses": []
+    },
+    "validationDigest": {
+      "apiName": "validationDigest",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+      "displayName": "Validation Digest",
+      "rid": "ri.spt.validationDigest",
+      "typeClasses": []
+    }
+  },
+  "valueTypes": {}
+}

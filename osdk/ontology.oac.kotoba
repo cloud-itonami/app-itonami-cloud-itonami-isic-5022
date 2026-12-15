@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-5022
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.inlandfreightwatertransport.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-5022")
+  (:iri-base "https://itonami.cloud/ns/inland-freight-water-transport#")
+
+  (class :inland-freight-water-transport/BargeVoyage
+    (:extends [:kotoba/Resource])
+    (:implements [:inland-freight-water-transport/DomainGovernedArtifact])
+    (:primary-key :inland-freight-water-transport/voyageId)
+    (:required [:inland-freight-water-transport/voyageId :inland-freight-water-transport/originWaterway :inland-freight-water-transport/destinationWaterway :inland-freight-water-transport/departureTimestamp :inland-freight-water-transport/arrivalTimestamp :inland-freight-water-transport/cargoWeightTonnes :inland-freight-water-transport/voyageStatus])
+    (:invariant "A BargeVoyage must transition through scheduled → in-transit → completed in strict order; no voyage may skip the in-transit state or be mark")
+    (:meaning "governor"))
+
+  (class :inland-freight-water-transport/CargoManifest
+    (:extends [:kotoba/Resource])
+    (:implements [:inland-freight-water-transport/DomainGovernedArtifact])
+    (:primary-key :inland-freight-water-transport/manifestId)
+    (:required [:inland-freight-water-transport/manifestId :inland-freight-water-transport/commodityCode :inland-freight-water-transport/hazardousMaterialFlag :inland-freight-water-transport/totalWeightTonnes :inland-freight-water-transport/manifestTimestamp :inland-freight-water-transport/handlingInstructions :inland-freight-water-transport/voyageId])
+    (:invariant "The sum of CargoManifest.totalWeightTonnes across all manifests linked to a BargeVoyage must not exceed the voyage's cargoWeightTonnes by mo")
+    (:meaning "validator"))
+
+  (class :inland-freight-water-transport/DockSchedule
+    (:extends [:kotoba/Resource])
+    (:implements [:inland-freight-water-transport/DomainGovernedArtifact])
+    (:primary-key :inland-freight-water-transport/scheduleId)
+    (:required [:inland-freight-water-transport/scheduleId :inland-freight-water-transport/dockStationId :inland-freight-water-transport/slotStartTimestamp :inland-freight-water-transport/slotEndTimestamp :inland-freight-water-transport/queuePosition :inland-freight-water-transport/slotConfirmed :inland-freight-water-transport/voyageId])
+    (:invariant "No two DockSchedule entries for the same dockStationId may have overlapping slotStartTimestamp and slotEndTimestamp intervals.")
+    (:meaning "scheduler"))
+
+  (class :inland-freight-water-transport/VesselMaintenanceRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:inland-freight-water-transport/DomainGovernedArtifact])
+    (:primary-key :inland-freight-water-transport/maintenanceId)
+    (:required [:inland-freight-water-transport/maintenanceId :inland-freight-water-transport/vesselId :inland-freight-water-transport/maintenanceType :inland-freight-water-transport/contractorId :inland-freight-water-transport/estimatedCostEur :inland-freight-water-transport/completionTimestamp :inland-freight-water-transport/voyageId])
+    (:invariant "A RiverWorthinessFlag with severityLevel >= 4 must block any associated BargeVoyage from transitioning to in-transit until the flag is resol")
+    (:meaning "governor"))
+
+  (class :inland-freight-water-transport/RiverWorthinessFlag
+    (:extends [:kotoba/Resource])
+    (:implements [:inland-freight-water-transport/DomainGovernedArtifact])
+    (:primary-key :inland-freight-water-transport/flagId)
+    (:required [:inland-freight-water-transport/flagId :inland-freight-water-transport/severityLevel :inland-freight-water-transport/flagReason :inland-freight-water-transport/flagTimestamp :inland-freight-water-transport/resolved :inland-freight-water-transport/reporterId :inland-freight-water-transport/voyageId])
+    (:invariant "Any BargeVoyage traversing a WaterwaySegment must carry a vessel draft below that segment's maxDraftMeters; violations raise an automatic Ri")
+    (:meaning "validator"))
+
+  (class :inland-freight-water-transport/WaterwaySegment
+    (:extends [:kotoba/Resource])
+    (:implements [:inland-freight-water-transport/DomainGovernedArtifact])
+    (:primary-key :inland-freight-water-transport/segmentId)
+    (:required [:inland-freight-water-transport/segmentId :inland-freight-water-transport/segmentName :inland-freight-water-transport/lengthKm :inland-freight-water-transport/maxDraftMeters :inland-freight-water-transport/lockCount :inland-freight-water-transport/navigationStatus :inland-freight-water-transport/voyageId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A defined stretch of river, canal, or lock system used for inland freight routing and scheduling."))
+
+  (relation :inland-freight-water-transport/voyageCarriesManifest
+    (:from :inland-freight-water-transport/BargeVoyage)
+    (:to :inland-freight-water-transport/CargoManifest)
+    (:foreign-key :inland-freight-water-transport/voyageId))
+
+  (relation :inland-freight-water-transport/voyageUsesDockSlot
+    (:from :inland-freight-water-transport/BargeVoyage)
+    (:to :inland-freight-water-transport/DockSchedule)
+    (:foreign-key :inland-freight-water-transport/voyageId))
+
+  (relation :inland-freight-water-transport/vesselHasMaintenance
+    (:from :inland-freight-water-transport/BargeVoyage)
+    (:to :inland-freight-water-transport/VesselMaintenanceRecord)
+    (:foreign-key :inland-freight-water-transport/voyageId))
+
+  (relation :inland-freight-water-transport/voyageTriggersSafetyFlag
+    (:from :inland-freight-water-transport/BargeVoyage)
+    (:to :inland-freight-water-transport/RiverWorthinessFlag)
+    (:foreign-key :inland-freight-water-transport/voyageId))
+
+  (relation :inland-freight-water-transport/voyageTraversesSegment
+    (:from :inland-freight-water-transport/BargeVoyage)
+    (:to :inland-freight-water-transport/WaterwaySegment)
+    (:foreign-key :inland-freight-water-transport/voyageId))
+
+  (action :inland-freight-water-transport/file-cargo-manifest
+    (:target :inland-freight-water-transport/CargoManifest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates or updates a cargo manifest record associated with a barge voyage, validating commodity codes and hazardous-material declarations."))
+
+  (action :inland-freight-water-transport/book-dock-slot
+    (:target :inland-freight-water-transport/DockSchedule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Reserves a dock or lock slot for a scheduled voyage at a specified terminal, checking queue position and confirming availability."))
+
+  (action :inland-freight-water-transport/raise-river-worthiness-flag
+    (:target :inland-freight-water-transport/RiverWorthinessFlag)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Flags a safety or cargo-safety concern against a voyage or waterway segment, assigning severity and initiating review workflow."))
+
+  (action :inland-freight-water-transport/complete-vessel-maintenance
+    (:target :inland-freight-water-transport/VesselMaintenanceRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a maintenance work order as completed, recording the completion timestamp and actual cost against the estimate."))
+
+  (action :inland-freight-water-transport/update-waterway-navigation-status
+    (:target :inland-freight-water-transport/WaterwaySegment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Changes the navigability status of a waterway segment to open, restricted, or closed based on hydrological or operational conditions."))
+
+)
