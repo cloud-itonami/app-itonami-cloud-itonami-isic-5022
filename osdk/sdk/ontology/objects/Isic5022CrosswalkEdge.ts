@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { BargeVoyage } from './BargeVoyage.js';
+import type { Isic5022ConceptNode } from './Isic5022ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,27 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace DockSchedule {
+export namespace Isic5022CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'dockStationId'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'queuePosition'
-    | 'scheduleId'
-    | 'slotConfirmed'
-    | 'slotEndTimestamp'
-    | 'slotStartTimestamp'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'voyageId';
+    | 'validationDigest';
 
   export interface Links {
-    readonly voyages: $SingleLinkAccessor<BargeVoyage>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic5022ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -45,9 +58,9 @@ export namespace DockSchedule {
     /**
      *   property status: active
      *
-     *   display name: 'DockStationId'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly dockStationId: $PropType['string'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -69,33 +82,33 @@ export namespace DockSchedule {
     /**
      *   property status: active
      *
-     *   display name: 'QueuePosition'
+     *   display name: 'MappingRelation'
      */
-    readonly queuePosition: $PropType['integer'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduleId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly scheduleId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SlotConfirmed'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly slotConfirmed: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SlotEndTimestamp'
+     *   display name: 'TargetConceptCode'
      */
-    readonly slotEndTimestamp: $PropType['timestamp'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SlotStartTimestamp'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly slotStartTimestamp: $PropType['timestamp'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -108,44 +121,38 @@ export namespace DockSchedule {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VoyageId'
-     */
-    readonly voyageId: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<DockSchedule, DockSchedule.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic5022CrosswalkEdge, Isic5022CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DockSchedule.Props = keyof DockSchedule.Props,
-  > = $Osdk.Instance<DockSchedule, OPTIONS, K>;
+    K extends keyof Isic5022CrosswalkEdge.Props = keyof Isic5022CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic5022CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DockSchedule.Props = keyof DockSchedule.Props,
+    K extends keyof Isic5022CrosswalkEdge.Props = keyof Isic5022CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface DockSchedule extends $ObjectTypeDefinition {
+export interface Isic5022CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'DockSchedule';
-  primaryKeyApiName: 'scheduleId';
+  apiName: 'Isic5022CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: DockSchedule.ObjectSet;
-    props: DockSchedule.Props;
-    linksType: DockSchedule.Links;
-    strictProps: DockSchedule.StrictProps;
-    requiredProps: 'scheduleId';
-    apiName: 'DockSchedule';
-    description: 'A scheduled dock or lock slot allocation for a barge or towboat at a waterway terminal or lock station.';
-    displayName: 'Dock Schedule';
+    objectSet: Isic5022CrosswalkEdge.ObjectSet;
+    props: Isic5022CrosswalkEdge.Props;
+    linksType: Isic5022CrosswalkEdge.Links;
+    strictProps: Isic5022CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic5022CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-5022 concepts to external registries.';
+    displayName: 'ISIC-5022 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,18 +160,30 @@ export interface DockSchedule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      voyages: $ObjectMetadata.Link<BargeVoyage, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic5022ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'scheduleId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -174,9 +193,9 @@ export interface DockSchedule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DockStationId'
+       *   display name: 'CrosswalkEdgeId'
        */
-      dockStationId: $PropertyDef<'string', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,33 +217,33 @@ export interface DockSchedule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'QueuePosition'
+       *   display name: 'MappingRelation'
        */
-      queuePosition: $PropertyDef<'integer', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduleId'
+       *   display name: 'OntologyVerificationState'
        */
-      scheduleId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SlotConfirmed'
+       *   display name: 'RepositoryAnchorId'
        */
-      slotConfirmed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SlotEndTimestamp'
+       *   display name: 'TargetConceptCode'
        */
-      slotEndTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SlotStartTimestamp'
+       *   display name: 'TargetSchemeCode'
        */
-      slotStartTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -237,28 +256,22 @@ export interface DockSchedule extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VoyageId'
-       */
-      voyageId: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.DockSchedule';
+    rid: 'ri.Isic5022CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'scheduleId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const DockSchedule = {
+export const Isic5022CrosswalkEdge = {
   type: 'object',
-  apiName: 'DockSchedule',
+  apiName: 'Isic5022CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'scheduleId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.DockSchedule',
+    rid: 'ri.Isic5022CrosswalkEdge',
   },
-} satisfies DockSchedule & { internalDoNotUseMetadata: { rid: string } } as DockSchedule;
+} satisfies Isic5022CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic5022CrosswalkEdge;

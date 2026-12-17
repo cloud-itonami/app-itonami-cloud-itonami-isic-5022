@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { BargeVoyage } from './BargeVoyage.js';
+import type { Isic5022SchemeEntry } from './Isic5022SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,27 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RiverWorthinessFlag {
+export namespace Isic5022Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'flagId'
-    | 'flagReason'
-    | 'flagTimestamp'
     | 'governanceStatus'
-    | 'reporterId'
-    | 'resolved'
-    | 'severityLevel'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'voyageId';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly voyages: $SingleLinkAccessor<BargeVoyage>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic5022SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,45 +64,45 @@ export namespace RiverWorthinessFlag {
     /**
      *   property status: active
      *
-     *   display name: 'FlagId'
-     */
-    readonly flagId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'FlagReason'
-     */
-    readonly flagReason: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'FlagTimestamp'
-     */
-    readonly flagTimestamp: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReporterId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly reporterId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Resolved'
+     *   display name: 'ReceiptId'
      */
-    readonly resolved: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SeverityLevel'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly severityLevel: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -111,41 +118,41 @@ export namespace RiverWorthinessFlag {
     /**
      *   property status: active
      *
-     *   display name: 'VoyageId'
+     *   display name: 'VerifiedAt'
      */
-    readonly voyageId: $PropType['string'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RiverWorthinessFlag, RiverWorthinessFlag.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic5022Receipt, Isic5022Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RiverWorthinessFlag.Props = keyof RiverWorthinessFlag.Props,
-  > = $Osdk.Instance<RiverWorthinessFlag, OPTIONS, K>;
+    K extends keyof Isic5022Receipt.Props = keyof Isic5022Receipt.Props,
+  > = $Osdk.Instance<Isic5022Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RiverWorthinessFlag.Props = keyof RiverWorthinessFlag.Props,
+    K extends keyof Isic5022Receipt.Props = keyof Isic5022Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RiverWorthinessFlag extends $ObjectTypeDefinition {
+export interface Isic5022Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RiverWorthinessFlag';
-  primaryKeyApiName: 'flagId';
+  apiName: 'Isic5022Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RiverWorthinessFlag.ObjectSet;
-    props: RiverWorthinessFlag.Props;
-    linksType: RiverWorthinessFlag.Links;
-    strictProps: RiverWorthinessFlag.StrictProps;
-    requiredProps: 'flagId';
-    apiName: 'RiverWorthinessFlag';
-    description: 'A safety or cargo-safety concern flag raised against a voyage, vessel, or waterway segment.';
-    displayName: 'River Worthiness Flag';
+    objectSet: Isic5022Receipt.ObjectSet;
+    props: Isic5022Receipt.Props;
+    linksType: Isic5022Receipt.Links;
+    strictProps: Isic5022Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic5022Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-5022.';
+    displayName: 'ISIC-5022 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,18 +160,24 @@ export interface RiverWorthinessFlag extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      voyages: $ObjectMetadata.Link<BargeVoyage, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic5022SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'flagId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,45 +199,45 @@ export interface RiverWorthinessFlag extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FlagId'
-       */
-      flagId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FlagReason'
-       */
-      flagReason: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FlagTimestamp'
-       */
-      flagTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReporterId'
+       *   display name: 'OntologyVerificationState'
        */
-      reporterId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Resolved'
+       *   display name: 'ReceiptId'
        */
-      resolved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SeverityLevel'
+       *   display name: 'RepositoryAnchorId'
        */
-      severityLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,25 +253,25 @@ export interface RiverWorthinessFlag extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VoyageId'
+       *   display name: 'VerifiedAt'
        */
-      voyageId: $PropertyDef<'string', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.RiverWorthinessFlag';
+    rid: 'ri.Isic5022Receipt';
     status: 'ACTIVE';
-    titleProperty: 'flagId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RiverWorthinessFlag = {
+export const Isic5022Receipt = {
   type: 'object',
-  apiName: 'RiverWorthinessFlag',
+  apiName: 'Isic5022Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'flagId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RiverWorthinessFlag',
+    rid: 'ri.Isic5022Receipt',
   },
-} satisfies RiverWorthinessFlag & { internalDoNotUseMetadata: { rid: string } } as RiverWorthinessFlag;
+} satisfies Isic5022Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic5022Receipt;
